@@ -51,3 +51,11 @@
 ## Deferred
 - [ ] Real email delivery for message + Spy alerts — coming soon (user deferred)
 - [ ] Branded login email with banner preview — coming soon (user deferred)
+
+## Requested batch (Dec 1)
+- [ ] Apply the cream-and-ink editorial visual system to bright and dark modes.
+- [ ] Update Write Anything layout, messaging privacy copy, sharing guidance, and monetization badges.
+- [ ] Move Host pages to unique name URLs and gift pages to `/page/{name}`; add verified transfers and safe deletion.
+- [ ] Add owner static-page hub, grouped gift-page template, and 5 recent / 5 top-starred discussion with lifetime stars.
+- [ ] Add owner-managed fee settings and grossed-up checkout totals; keep payment methods dynamically selected.
+- [ ] Send payment confirmations after verified checkout, and use the public domain in generated links where supported.
