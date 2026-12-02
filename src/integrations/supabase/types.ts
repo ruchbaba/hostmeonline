@@ -22,6 +22,7 @@ export type Database = {
           gift_claimed: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -52,6 +53,7 @@ export type Database = {
           shared_impressions: number
           total_impressions: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           cpm_price?: number
@@ -88,6 +90,36 @@ export type Database = {
           },
         ]
       }
+      board_post_stars: {
+        Row: {
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "board_post_stars_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "board_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       board_posts: {
         Row: {
           body: string
@@ -97,7 +129,9 @@ export type Database = {
           image_url: string | null
           link: string | null
           page_key: string
+          stars: number
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -106,6 +140,7 @@ export type Database = {
           image_url?: string | null
           link?: string | null
           page_key: string
+          stars?: number
         }
         Update: {
           body?: string
@@ -115,6 +150,7 @@ export type Database = {
           image_url?: string | null
           link?: string | null
           page_key?: string
+          stars?: number
         }
         Relationships: [
           {
@@ -139,17 +175,18 @@ export type Database = {
           html: string
           id: string
           kind: string
-          payload: Json
+          payload: NonNullable<Json>
           status: string
           subject: string
           to_email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           html: string
           id?: string
           kind: string
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: string
           subject: string
           to_email: string
@@ -159,7 +196,7 @@ export type Database = {
           html?: string
           id?: string
           kind?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: string
           subject?: string
           to_email?: string
@@ -172,6 +209,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -192,6 +230,7 @@ export type Database = {
           host_id: string
           slot1_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entries?: number
@@ -228,6 +267,7 @@ export type Database = {
           balance_usd: number
           host_id: string
         }
+        ComputedFields: never
         Insert: {
           balance_usd?: number
           host_id: string
@@ -256,6 +296,7 @@ export type Database = {
           region: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           country?: string
@@ -284,6 +325,70 @@ export type Database = {
           },
         ]
       }
+      host_slug_aliases: {
+        Row: {
+          alias_slug: string
+          created_at: string
+          host_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alias_slug: string
+          created_at?: string
+          host_id: string
+        }
+        Update: {
+          alias_slug?: string
+          created_at?: string
+          host_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "host_slug_aliases_host_id_fkey"
+            columns: ["host_id"]
+            isOneToOne: false
+            referencedRelation: "hosts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      host_transfer_requests: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          created_at: string
+          expires_at: string
+          from_user_id: string
+          host_id: string
+          id: string
+          status: string
+          to_email: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          expires_at?: string
+          from_user_id: string
+          host_id: string
+          id?: string
+          status?: string
+          to_email: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          expires_at?: string
+          from_user_id?: string
+          host_id?: string
+          id?: string
+          status?: string
+          to_email?: string
+        }
+        Relationships: []
+      }
       hosts: {
         Row: {
           auto_spy_guests: boolean
@@ -295,6 +400,7 @@ export type Database = {
           image_url: string
           is_extra: boolean
           is_home: boolean
+          lifetime_stars: number
           name: string
           owner_id: string | null
           rent_enabled: boolean
@@ -306,6 +412,7 @@ export type Database = {
           updated_at: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           auto_spy_guests?: boolean
           created_at?: string
@@ -316,6 +423,7 @@ export type Database = {
           image_url?: string
           is_extra?: boolean
           is_home?: boolean
+          lifetime_stars?: number
           name: string
           owner_id?: string | null
           rent_enabled?: boolean
@@ -337,6 +445,7 @@ export type Database = {
           image_url?: string
           is_extra?: boolean
           is_home?: boolean
+          lifetime_stars?: number
           name?: string
           owner_id?: string | null
           rent_enabled?: boolean
@@ -357,6 +466,7 @@ export type Database = {
           id: string
           to_host: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           from_host: string
@@ -397,6 +507,7 @@ export type Database = {
           to_host_id: string | null
           to_messenger_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -451,7 +562,7 @@ export type Database = {
       payout_requests: {
         Row: {
           amount_usd: number
-          breakdown: Json
+          breakdown: NonNullable<Json>
           created_at: string
           decided_at: string | null
           id: string
@@ -460,9 +571,10 @@ export type Database = {
           user_id: string
           visitor_count: number
         }
+        ComputedFields: never
         Insert: {
           amount_usd: number
-          breakdown?: Json
+          breakdown?: NonNullable<Json>
           created_at?: string
           decided_at?: string | null
           id?: string
@@ -473,7 +585,7 @@ export type Database = {
         }
         Update: {
           amount_usd?: number
-          breakdown?: Json
+          breakdown?: NonNullable<Json>
           created_at?: string
           decided_at?: string | null
           id?: string
@@ -492,6 +604,7 @@ export type Database = {
           image_url: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           destination_url?: string | null
@@ -508,12 +621,38 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_settings: {
+        Row: {
+          base_fee_percent: number
+          fee_tax_percent: number
+          fixed_fee_amount: number
+          id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_fee_percent?: number
+          fee_tax_percent?: number
+          fixed_fee_amount?: number
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          base_fee_percent?: number
+          fee_tax_percent?: number
+          fixed_fee_amount?: number
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       posts: {
         Row: {
           body: string
           created_at: string
           host_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -545,6 +684,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_usd: number
           created_at?: string
@@ -575,6 +715,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -599,6 +740,33 @@ export type Database = {
           },
         ]
       }
+      static_page_slug_aliases: {
+        Row: {
+          alias_slug: string
+          created_at: string
+          page_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          alias_slug: string
+          created_at?: string
+          page_key: string
+        }
+        Update: {
+          alias_slug?: string
+          created_at?: string
+          page_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "static_page_slug_aliases_page_key_fkey"
+            columns: ["page_key"]
+            isOneToOne: false
+            referencedRelation: "static_pages"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
       static_pages: {
         Row: {
           active: boolean
@@ -607,6 +775,7 @@ export type Database = {
           banner2_link: string
           banner2_url: string
           body: string
+          group_name: string
           host_id: string | null
           key: string
           slug: string
@@ -614,7 +783,9 @@ export type Database = {
           subtitle: string
           title: string
           updated_at: string
+          visit_url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           banner1_link?: string
@@ -622,6 +793,7 @@ export type Database = {
           banner2_link?: string
           banner2_url?: string
           body?: string
+          group_name?: string
           host_id?: string | null
           key: string
           slug: string
@@ -629,6 +801,7 @@ export type Database = {
           subtitle?: string
           title: string
           updated_at?: string
+          visit_url?: string | null
         }
         Update: {
           active?: boolean
@@ -637,6 +810,7 @@ export type Database = {
           banner2_link?: string
           banner2_url?: string
           body?: string
+          group_name?: string
           host_id?: string | null
           key?: string
           slug?: string
@@ -644,6 +818,7 @@ export type Database = {
           subtitle?: string
           title?: string
           updated_at?: string
+          visit_url?: string | null
         }
         Relationships: [
           {
@@ -667,6 +842,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_usd: number
           created_at?: string
@@ -691,6 +867,28 @@ export type Database = {
         }
         Relationships: []
       }
+      stripe_dynamic_prices: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          kind: string
+          price_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          kind: string
+          price_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          kind?: string
+          price_id?: string
+        }
+        Relationships: []
+      }
       track_events: {
         Row: {
           created_at: string
@@ -702,6 +900,7 @@ export type Database = {
           session_key: string
           target: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           extra?: string
@@ -730,6 +929,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -748,15 +948,15 @@ export type Database = {
     }
     Functions: {
       accept_invite: { Args: { p_id: string }; Returns: string }
-      admin_stats: { Args: never; Returns: Json }
-      buy_extra_page: { Args: never; Returns: string }
+      admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      buy_extra_page: { Args: Record<PropertyKey, never>; Returns: string }
       buy_extra_slot: { Args: { p_host: string }; Returns: string }
       buy_impressions: {
         Args: { p_host: string; p_kind: string }
         Returns: string
       }
       claim_gift: { Args: { p_host: string }; Returns: string }
-      claim_signup: { Args: never; Returns: string }
+      claim_signup: { Args: Record<PropertyKey, never>; Returns: string }
       clear_host_location: { Args: { p_host: string }; Returns: undefined }
       create_host: {
         Args: { p_destination: string; p_image_url: string; p_name: string }
@@ -787,6 +987,7 @@ export type Database = {
           image_url: string
           is_extra: boolean
           is_home: boolean
+          lifetime_stars: number
           name: string
           owner_id: string | null
           rent_enabled: boolean
@@ -830,6 +1031,7 @@ export type Database = {
           image_url: string
           is_extra: boolean
           is_home: boolean
+          lifetime_stars: number
           name: string
           owner_id: string | null
           rent_enabled: boolean
@@ -851,12 +1053,20 @@ export type Database = {
       email_status: { Args: { p_email: string }; Returns: string }
       ensure_host_page: { Args: { p_host: string }; Returns: string }
       esc_html: { Args: { p: string }; Returns: string }
+      find_host_by_name: {
+        Args: { p_exclude?: string; p_name: string }
+        Returns: {
+          id: string
+          name: string
+          slug: string
+        }[]
+      }
       fulfill_checkout: {
         Args: { p_mode: string; p_session: string }
         Returns: string
       }
-      get_global_stats: { Args: never; Returns: Json }
-      gift_status: { Args: never; Returns: Json }
+      get_global_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      gift_status: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -901,12 +1111,16 @@ export type Database = {
           views: number
         }[]
       }
+      host_name_availability: {
+        Args: { p_exclude?: string; p_name: string }
+        Returns: Json
+      }
       host_slot_stats: { Args: { p_host: string }; Returns: Json }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       make_slug: { Args: { p_name: string }; Returns: string }
       normalize_tags: { Args: { p_tags: string[] }; Returns: string[] }
       owns_host: { Args: { _host: string }; Returns: boolean }
-      page_quota: { Args: never; Returns: Json }
+      page_quota: { Args: Record<PropertyKey, never>; Returns: Json }
       pick_sponsors: {
         Args: {
           p_exclude: string[]
@@ -936,7 +1150,7 @@ export type Database = {
         Args: { p_guest: string; p_host: string }
         Returns: string
       }
-      request_ip: { Args: never; Returns: string }
+      request_ip: { Args: Record<PropertyKey, never>; Returns: string }
       request_payout: { Args: { p_email: string }; Returns: string }
       search_hosts: {
         Args: {
@@ -958,6 +1172,7 @@ export type Database = {
           image_url: string
           is_extra: boolean
           is_home: boolean
+          lifetime_stars: number
           name: string
           owner_id: string | null
           rent_enabled: boolean
@@ -1002,6 +1217,7 @@ export type Database = {
           image_url: string
           is_extra: boolean
           is_home: boolean
+          lifetime_stars: number
           name: string
           owner_id: string | null
           rent_enabled: boolean

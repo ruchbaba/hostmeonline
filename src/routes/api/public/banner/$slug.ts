@@ -10,7 +10,11 @@ export const Route = createFileRoute("/api/public/banner/$slug")({
         const slug = String(params.slug || "").replace(/\.(webp|png|jpg)$/, "");
         if (!/^[a-z0-9-]{1,120}$/.test(slug)) return new Response("Not found", { status: 404 });
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data: host } = await supabaseAdmin.from("hosts").select("id, image_url, tags").eq("slug", slug).maybeSingle();
+        let host = (await supabaseAdmin.from("hosts").select("id, image_url, tags").eq("slug", slug).maybeSingle()).data;
+        if (!host) {
+          const { data: alias } = await supabaseAdmin.from("host_slug_aliases").select("host_id").eq("alias_slug", slug).maybeSingle();
+          if (alias) host = (await supabaseAdmin.from("hosts").select("id, image_url, tags").eq("id", alias.host_id).maybeSingle()).data;
+        }
         if (!host) return new Response("Not found", { status: 404 });
         const { data: guests } = await supabaseAdmin.rpc("host_guests", { p_host: host.id });
         const gl = ((guests ?? []) as { id: string; image_url: string }[]).filter((g) => g.image_url).slice(0, 6);

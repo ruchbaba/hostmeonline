@@ -36,15 +36,24 @@ export const resolveSlug = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const sb = createPublicClient();
     const origin = originOf();
-    const { data: page } = await sb
+    const slug = data.slug.replace(/[^a-z0-9-]/gi, "").toLowerCase();
+    let page = (await sb
       .from("static_pages")
       .select("*")
-      .or(`slug.eq.${data.slug.replace(/[^a-z0-9-]/gi, "")},key.eq.${data.slug.replace(/[^a-z0-9-]/gi, "")}`)
-      .maybeSingle();
+      .or(`slug.eq.${slug},key.eq.${slug}`)
+      .maybeSingle()).data;
+    if (!page) {
+      const { data: alias } = await sb.from("static_page_slug_aliases").select("page_key").eq("alias_slug", slug).maybeSingle();
+      if (alias) page = (await sb.from("static_pages").select("*").eq("key", alias.page_key).maybeSingle()).data;
+    }
     if (page) {
       return { kind: "page" as const, page: page as StaticPageRow, host: null, ogImage: abs(origin, page.banner1_url) };
     }
-    const { data: host } = await sb.from("hosts").select("*").eq("slug", data.slug).maybeSingle();
+    let host = (await sb.from("hosts").select("*").eq("slug", slug).maybeSingle()).data;
+    if (!host) {
+      const { data: alias } = await sb.from("host_slug_aliases").select("host_id").eq("alias_slug", slug).maybeSingle();
+      if (alias) host = (await sb.from("hosts").select("*").eq("id", alias.host_id).maybeSingle()).data;
+    }
     if (host) {
       return { kind: "host" as const, host: host as HostRow, page: null, ogImage: abs(origin, host.image_url) };
     }

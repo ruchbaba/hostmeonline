@@ -21,6 +21,9 @@ export const Route = createFileRoute("/$slug")({
     if (res.kind === "page" && res.page && res.page.slug !== params.slug) {
       throw redirect({ to: "/$slug", params: { slug: res.page.slug }, search: { ref: deps.ref, src: deps.src }, replace: true });
     }
+    if (res.kind === "host" && res.host && res.host.slug !== params.slug) {
+      throw redirect({ to: "/$slug", params: { slug: res.host.slug }, search: { ref: deps.ref, src: deps.src }, replace: true });
+    }
     return res;
   },
   head: ({ loaderData }) => {

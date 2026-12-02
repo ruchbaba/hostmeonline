@@ -26,3 +26,7 @@
 - The community board keeps one post per account per guide page, enforced by the `board_posts_replace_old` insert trigger — why: the rule holds no matter which client inserts.
 - Near-me search: owners share an approximate position (rounded ~1 km, plus city/state/country from a free keyless lookup in `src/lib/location.ts`) only via `set_host_location`; `host_locations` is owner-readable only and `search_hosts_near`/`discover_hosts_near` filter by range without returning coordinates — why: visitors can find nearby pages without anyone's position being exposed.
 - The footer feed loads the next group only when a second, separate scroll gesture happens while the page is already at its very bottom (taps never load) — why: the slogan and Sun/Moon toggle must stay readable and tappable.
+- Host and guide page slugs keep old addresses as alias rows, and deletion cascades those aliases — why: renames preserve shared links while deleted names become reusable.
+- Community stars are recorded per member and post; a database trigger updates the current post count and monotonic Host lifetime total — why: replacing a post resets its rank without erasing lifetime recognition.
+- Host ownership changes are accepted only by a signed-in user whose verified email matches the pending recipient — why: the browser cannot safely transfer ownership directly.
+- Platform fee settings are owner-editable, while checkout totals are computed server-side from the saved formula — why: buyers must not be able to alter payment amounts.
