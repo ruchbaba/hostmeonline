@@ -59,5 +59,7 @@
 - [ ] Add owner static-page hub, grouped gift-page template, and 5 recent / 5 top-starred discussion with lifetime stars.
 - [ ] Add owner-managed fee settings and grossed-up checkout totals; keep payment methods dynamically selected.
 - [ ] Send payment confirmations after verified checkout, and use the public domain in generated links where supported.
+- [ ] In the owner guide hub, every “Visit my page” button opens the Hostme Hostpage.
+- [ ] For Sponsor with Hosts purchases without a single Host target, send the confirmation only to the buyer; email sending waits for a verified sender domain.
 
 Database groundwork is applied for normalized names and redirects, verified transfer requests, community-star totals, grouped gift pages, fee settings, and reusable Stripe prices. Route/UI wiring and all remaining verification are still open.
